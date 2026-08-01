@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>My Portfolio</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-white text-black dark:bg-gray-900 dark:text-white transition duration-300">
+
+  <!-- NAV -->
+  <nav class="flex justify-between items-center p-4 shadow-md">
+    <h2 class="font-bold text-[clamp(1.2rem,2vw,2rem)]">MyLogo</h2>
+
+    <ul class="flex gap-4 items-center">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Contact</a></li>
+
+      <button id="toggleDark" class="border px-3 py-1 rounded">
+        🌙
+      </button>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="text-center py-12 px-4">
+    <h1 class="font-bold text-[clamp(1.8rem,4vw,3rem)] mb-4">
+      Hello, I'm Developer 👋
+    </h1>
+    <p class="text-gray-600 dark:text-gray-300">
+      I build modern websites
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="p-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+
+    <div class="card bg-gray-100 dark:bg-gray-800 p-6 rounded-xl shadow">
+      <h3 class="font-bold text-lg mb-2">Portfolio Website</h3>
+      <p>A simple personal website built using HTML & CSS.</p>
+    </div>
+
+    <div class="card bg-gray-100 dark:bg-gray-800 p-6 rounded-xl shadow">
+      <h3 class="font-bold text-lg mb-2">Calculator Program</h3>
+      <p>A basic web project created as part of my learning.</p>
+    </div>
+
+    <div class="card bg-gray-100 dark:bg-gray-800 p-6 rounded-xl shadow">
+      <h3 class="font-bold text-lg mb-2">To-Do List</h3>
+      <p>Task manager with add/delete feature.</p>
+    </div>
+
+    <div class="card bg-gray-100 dark:bg-gray-800 p-6 rounded-xl shadow">
+      <h3 class="font-bold text-lg mb-2">Landing Page</h3>
+      <p>Modern responsive website design.</p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center p-4 mt-6 border-t">
+    © BINT NEIM
+  </footer>
+
+  <!-- DARK MODE -->
+  <script>
+    const btn = document.getElementById("toggleDark");
+    const html = document.documentElement;
+
+    if (localStorage.getItem("theme") === "dark") {
+      html.classList.add("dark");
+    }
+
+    btn.onclick = () => {
+      html.classList.toggle("dark");
+
+      if (html.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+      } else {
+        localStorage.setItem("theme", "light");
+      }
+    };
+  </script>
+
+</body>
+</html>
